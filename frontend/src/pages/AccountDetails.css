@@ -1,0 +1,422 @@
+
+.account-details-page,
+.transaction-details-page {
+  width: 100%;
+  max-width: 390px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding-bottom: 100px;
+  background: #f8f8f8;
+  color: #252525;
+}
+
+.account-details-header {
+  position: relative;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px;
+  background: #fff;
+}
+
+.account-details-header h1 {
+  flex: 1;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.account-back-button,
+.account-menu-button {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #f1f5f7;
+  color: #333;
+}
+
+.account-menu-wrapper {
+  position: relative;
+}
+
+.account-menu-button {
+  background: transparent;
+}
+
+.account-action-menu {
+  position: absolute;
+  z-index: 20;
+  top: 31px;
+  right: 0;
+  width: 82px;
+  padding: 5px 0;
+  border: 1px solid #eee;
+  border-radius: 7px;
+  background: #fff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.account-action-menu button {
+  width: 100%;
+  padding: 7px 9px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  font-size: 9px;
+}
+
+.account-action-menu .delete-action {
+  color: #e33d3d;
+}
+
+.account-details-content {
+  padding: 12px 11px 25px;
+}
+
+.beneficiary-summary-card {
+  padding: 12px;
+  border: 1px solid #e0effa;
+  border-radius: 10px;
+  background: #eaf6ff;
+}
+
+.beneficiary-summary-card > span,
+.beneficiary-summary-card > small {
+  display: block;
+  font-size: 8px;
+}
+
+.beneficiary-summary-card h2 {
+  margin: 6px 0;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.beneficiary-summary-card > small {
+  color: #777;
+}
+
+.beneficiary-account-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+}
+
+.beneficiary-account-meta > div span,
+.beneficiary-account-meta > div strong,
+.beneficiary-bank-meta span,
+.beneficiary-bank-meta strong {
+  display: block;
+}
+
+.beneficiary-account-meta > div span,
+.beneficiary-bank-meta span {
+  margin-bottom: 4px;
+  color: #777;
+  font-size: 7px;
+}
+
+.beneficiary-account-meta > div strong,
+.beneficiary-bank-meta strong {
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.beneficiary-category {
+  padding: 4px 7px;
+  border-radius: 5px;
+  background: #fff;
+  font-size: 7px;
+}
+
+.beneficiary-bank-meta {
+  margin-top: 9px;
+}
+
+.beneficiary-linked-rule {
+  margin-top: 12px;
+}
+
+.beneficiary-linked-rule h3,
+.beneficiary-transfer-history h3 {
+  margin: 0 0 7px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.beneficiary-rule-card {
+  padding: 10px;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.beneficiary-rule-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+  color: #777;
+  font-size: 7px;
+}
+
+.beneficiary-rule-card > strong {
+  display: block;
+  margin: 5px 0;
+  font-size: 13px;
+}
+
+.beneficiary-rule-card > button {
+  width: 100%;
+  height: 27px;
+  border: 1px solid #d5edfc;
+  border-radius: 7px;
+  background: #edf8ff;
+  color: #269ee8;
+  font-size: 8px;
+}
+
+.beneficiary-rule-card > button i {
+  margin-right: 4px;
+}
+
+.beneficiary-transfer-history {
+  margin-top: 14px;
+}
+
+.beneficiary-transfer-history h4 {
+  margin: 9px 0 5px;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+.beneficiary-transfer-row {
+  width: 100%;
+  min-height: 43px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 0;
+  border: 0;
+  border-bottom: 1px solid #ededed;
+  background: transparent;
+  text-align: left;
+}
+
+.transfer-direction-icon {
+  width: 19px;
+  height: 19px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 4px;
+  font-size: 10px;
+}
+
+.transfer-direction-icon.in {
+  background: #e8f6eb;
+  color: #25a34a;
+}
+
+.transfer-direction-icon.out {
+  background: #fbeeee;
+  color: #dc7777;
+}
+
+.transfer-description {
+  flex: 1;
+  min-width: 0;
+}
+
+.transfer-description strong,
+.transfer-description small,
+.transfer-amount strong,
+.transfer-amount small {
+  display: block;
+}
+
+.transfer-description strong,
+.transfer-amount strong {
+  font-size: 8px;
+  font-weight: 500;
+}
+
+.transfer-description small {
+  margin-top: 3px;
+  color: #999;
+  font-size: 7px;
+}
+
+.transfer-amount {
+  text-align: right;
+}
+
+.transfer-amount small {
+  margin-top: 3px;
+  color: #239b50;
+  font-size: 7px;
+}
+
+/* Edit beneficiary modal */
+
+.account-edit-overlay {
+  position: fixed;
+  z-index: 1200;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.account-edit-modal {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  padding: 24px 16px 17px;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.account-edit-modal h2 {
+  margin: 0 0 20px;
+  text-align: center;
+  font-size: 13px;
+}
+
+.account-edit-close {
+  position: absolute;
+  top: 9px;
+  right: 10px;
+  width: 22px;
+  height: 22px;
+  border: 1px solid #ddd;
+  border-radius: 50%;
+  background: #fff;
+  font-size: 9px;
+}
+
+.account-edit-modal label {
+  display: block;
+  margin: 10px 0 5px;
+  font-size: 8px;
+}
+
+.account-edit-modal input,
+.account-edit-modal select {
+  width: 100%;
+  height: 34px;
+  padding: 0 9px;
+  border: 1px solid #eee;
+  border-radius: 7px;
+  background: #fff;
+  font-size: 9px;
+}
+
+.account-edit-save {
+  width: 100%;
+  height: 34px;
+  margin-top: 18px;
+  border: 0;
+  border-radius: 7px;
+  background: #31a5ed;
+  color: #fff;
+  font-size: 9px;
+}
+
+/* Transaction details */
+
+.transaction-details-page {
+  padding-bottom: 30px;
+}
+
+.transaction-details-content {
+  padding: 12px;
+}
+
+.transaction-summary-card {
+  padding: 12px;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.transaction-type-row > span {
+  display: inline-block;
+  padding: 4px 7px;
+  border-radius: 5px;
+  background: #f1f1f1;
+  font-size: 8px;
+}
+
+.transaction-amount-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 7px 0 13px;
+}
+
+.transaction-amount-row h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.transaction-success {
+  padding: 3px 6px;
+  border-radius: 5px;
+  background: #e7f6eb;
+  color: #239b50;
+  font-size: 7px;
+}
+
+.transaction-detail-field {
+  min-height: 31px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid #f1f1f1;
+}
+
+.transaction-detail-field:last-child {
+  border-bottom: 0;
+}
+
+.transaction-detail-field > span {
+  color: #999;
+  font-size: 8px;
+}
+
+.transaction-detail-field > strong,
+.transaction-detail-field > div strong {
+  font-size: 8px;
+  font-weight: 500;
+  text-align: right;
+}
+
+.transaction-detail-field > div {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.transaction-detail-field > div button {
+  padding: 2px;
+  border: 0;
+  background: transparent;
+  color: #269ee8;
+  font-size: 10px;
+}
+
+@media (min-width: 600px) {
+  .account-details-page,
+  .transaction-details-page {
+    box-shadow: 0 0 24px rgba(0, 0, 0, 0.06);
+  }
+}

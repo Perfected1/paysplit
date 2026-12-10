@@ -2,11 +2,37 @@
 :root {
   font-family: Arial, Helvetica, sans-serif;
   color: #20242b;
-  background: #f8f8f8;
+  background: #eeeeee;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  /* PaySplit design tokens */
+  --ps-primary: #30a5ee;
+  --ps-primary-hover: #2198e2;
+  --ps-primary-light: #eaf6ff;
+
+  --ps-background: #f8f8f8;
+  --ps-page-background: #eeeeee;
+  --ps-surface: #ffffff;
+
+  --ps-text: #20242b;
+  --ps-text-secondary: #647080;
+  --ps-text-muted: #a4acb7;
+
+  --ps-border: #e9edf1;
+  --ps-border-input: #eeeeee;
+
+  --ps-success: #20b66a;
+  --ps-orange: #ff9800;
+
+  --ps-radius-sm: 6px;
+  --ps-radius-md: 9px;
+  --ps-radius-lg: 12px;
+  --ps-radius-pill: 999px;
+
+  --ps-screen-width: 390px;
 }
 
 * {
@@ -22,16 +48,42 @@ body,
   margin: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   min-height: 100vh;
-  background: #eeeeee;
+  background: var(--ps-page-background);
+  color: var(--ps-text);
+  font-family: Arial, Helvetica, sans-serif;
 }
 
 button,
-input {
+input,
+textarea,
+select {
   font: inherit;
 }
 
+button {
+  cursor: pointer;
+}
+
 a {
+  color: var(--ps-primary);
   text-decoration: none;
+}
+
+a:hover {
+  color: var(--ps-primary-hover);
+}
+
+img,
+svg {
+  max-width: 100%;
+}
+
+#root {
+  min-height: 100vh;
 }

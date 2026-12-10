@@ -259,4 +259,4 @@ This repository is being developed as part of the Talent Nation Full Stack Engin
 
 ---
 
-**PaySplit — Your salary. Your rules. Automatically.**
+**PaySplit — Your salary. Your rules. Automatically.** 

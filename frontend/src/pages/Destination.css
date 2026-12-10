@@ -1,0 +1,350 @@
+.destination-page {
+  width: 100%;
+  max-width: 390px;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding-bottom: 88px;
+  background: #f8f8f8;
+  color: #252525;
+  position: relative;
+}
+
+.destination-header {
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.destination-header h1 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.destination-content {
+  padding: 16px 14px 24px;
+}
+
+.destination-tabs {
+  width: 100%;
+  max-width: 230px;
+  margin: 0 auto 20px;
+  padding: 4px;
+  display: flex;
+  background: #fff;
+  border-radius: 22px;
+}
+
+.destination-tabs button {
+  flex: 1;
+  border: 0;
+  border-radius: 18px;
+  background: transparent;
+  color: #555;
+  padding: 9px 8px;
+  font-size: 11px;
+}
+
+.destination-tabs button.selected {
+  background: #31a5ed;
+  color: #fff;
+}
+
+.wallet-card {
+  background: #fff;
+  border: 1px solid #ededed;
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.025);
+}
+
+.wallet-card-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wallet-icon {
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: #16a34a;
+  color: #fff;
+  font-size: 15px;
+}
+
+.wallet-title {
+  flex: 1;
+  min-width: 0;
+}
+
+.wallet-title h2,
+.wallet-title span {
+  display: block;
+  margin: 0;
+}
+
+.wallet-title h2 {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.wallet-title span {
+  color: #888;
+  font-size: 9px;
+  margin-top: 2px;
+}
+
+.wallet-card-heading > strong {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.wallet-target {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+  font-size: 9px;
+  color: #777;
+}
+
+.wallet-target strong {
+  color: #333;
+}
+
+.wallet-progress {
+  height: 6px;
+  margin: 7px 0 12px;
+  background: #e9e9e9;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.wallet-progress div {
+  height: 100%;
+  background: #20b66a;
+  border-radius: inherit;
+}
+
+.wallet-card-footer {
+  padding-top: 9px;
+  border-top: 1px solid #f0f0f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #999;
+  font-size: 9px;
+}
+
+.wallet-card-footer button,
+.destination-section-heading button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #222;
+  font-size: 9px;
+}
+
+.create-destination-button {
+  width: 145px;
+  min-height: 35px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin: 17px auto 22px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #31a5ed;
+  color: #fff;
+  font-size: 10px;
+}
+
+.destination-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 13px;
+}
+
+.destination-section-heading h2 {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.destination-section-heading button {
+  color: #31a5ed;
+}
+
+.activity-list h3 {
+  margin: 0 0 9px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.activity-row {
+  min-height: 47px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid #ededed;
+}
+
+.activity-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
+  font-size: 11px;
+}
+
+.activity-icon.green {
+  background: #e9f7ed;
+  color: #20a653;
+}
+
+.activity-icon.red {
+  background: #f9eaea;
+  color: #d96c6c;
+}
+
+.activity-description {
+  flex: 1;
+  min-width: 0;
+}
+
+.activity-description strong,
+.activity-description span,
+.activity-amount strong,
+.activity-amount span {
+  display: block;
+}
+
+.activity-description strong {
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.activity-description span {
+  margin-top: 3px;
+  color: #999;
+  font-size: 8px;
+}
+
+.activity-amount {
+  text-align: right;
+}
+
+.activity-amount strong {
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.activity-amount span {
+  margin-top: 3px;
+  color: #20a653;
+  font-size: 8px;
+}
+
+.beneficiary-section {
+  padding-top: 3px;
+}
+
+.beneficiary-card {
+  min-height: 57px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 9px;
+  padding: 10px;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.beneficiary-card h2 {
+  margin: 0 0 4px;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.beneficiary-card span {
+  display: block;
+  color: #999;
+  font-size: 8px;
+}
+
+.beneficiary-next-split {
+  text-align: right;
+}
+
+.beneficiary-next-split span {
+  color: #ed7777;
+}
+
+.beneficiary-next-split small {
+  display: inline-block;
+  margin-top: 3px;
+  padding: 3px 5px;
+  border-radius: 5px;
+  background: #eaf7ed;
+  color: #249d50;
+  font-size: 8px;
+}
+
+.add-beneficiary-button {
+  margin-top: 16px;
+}
+
+.bottom-nav {
+  position: fixed;
+  z-index: 1000;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(calc(100% - 28px), 362px);
+  min-height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  padding: 6px 4px;
+  border: 1px solid #ededed;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.07);
+}
+
+.bottom-nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: #888;
+  text-decoration: none;
+  font-size: 8px;
+}
+
+.bottom-nav-item i {
+  font-size: 16px;
+}
+
+.bottom-nav-item.active {
+  color: #31a5ed;
+}
+
+@media (min-width: 600px) {
+  .destination-page {
+    min-height: 100vh;
+    box-shadow: 0 0 24px rgba(0, 0, 0, 0.06);
+  }
+}
