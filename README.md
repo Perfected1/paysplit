@@ -2,7 +2,7 @@
 
 **Automated salary splitting and money allocation platform.**
 
-PaySplit helps users automatically distribute incoming salary across savings and multiple beneficiaries based on rules they configure. Once a salary payment is received into a user's dedicated collection account, PaySplit calculates the allocations and executes the transfers according to the user's instructions.
+PaySplit helps users automatically distribute incoming salary across savings and multiple beneficiaries based on rules they configure. Once a salary payment is received into a user's dedicated collection account, PaySplit calculates the allocations and executes transfers according to the user's instructions.
 
 ## Project Overview
 
@@ -19,7 +19,7 @@ A user receives a monthly salary of ₦600,000 and configures the following allo
 | Brother | ₦50,000 |
 | Savings | ₦200,000 |
 
-When the salary is received, PaySplit calculates and executes the configured allocations, while maintaining a transaction record for every movement.
+When the salary is received, PaySplit calculates and executes the configured allocations while maintaining a transaction record for every movement.
 
 ## Core Features
 
@@ -37,6 +37,33 @@ The target product includes:
 - **Dashboard:** Monitor balances, upcoming splits, and previous activity.
 - **Notifications:** Receive updates about successful splits, failed transfers, and other important events.
 - **Receipts and Statements:** Access records of financial activity.
+
+## Current Implementation Status
+
+The project is under active development. The following table distinguishes implemented frontend work from features that still require backend integration.
+
+| Module | Current status |
+|---|---|
+| Frontend project setup | Implemented |
+| Authentication screens | Frontend implemented |
+| Shared authentication layout | Implemented |
+| Reusable bottom navigation | Implemented |
+| Wallet overview | Frontend implemented |
+| Wallet details | Frontend implemented |
+| Wallet activity and filters | Frontend implemented |
+| Wallet creation flow | Frontend implemented |
+| Beneficiary overview and empty state | Frontend implemented |
+| Add beneficiary form | Frontend implemented |
+| Beneficiary details | Frontend implemented |
+| Transaction details | Frontend implemented with sample data |
+| Split Rules | Pending implementation |
+| Backend API integration | Pending |
+| Persistent database operations | Pending |
+| Live bank-account validation | Pending |
+| Payment-provider integration | Pending |
+| KYC provider integration | Pending |
+
+**Implementation note:** The Wallet and Beneficiary screens currently use frontend sample data and local navigation state. Records and balances are not yet persisted in PostgreSQL, and no real transfers or financial transactions are being executed.
 
 ## Technology Stack
 
@@ -68,11 +95,14 @@ paysplit/
 │   ├── src/
 │   │   ├── assets/
 │   │   ├── components/
+│   │   │   └── common/
 │   │   ├── pages/
 │   │   ├── services/
 │   │   ├── hooks/
 │   │   ├── types/
 │   │   ├── App.tsx
+│   │   ├── App.css
+│   │   ├── index.css
 │   │   └── main.tsx
 │   ├── package.json
 │   └── vite.config.ts
@@ -163,7 +193,7 @@ JWT_SECRET_KEY=YOUR_SECRET_KEY
 CORS_ORIGINS=http://localhost:5173
 ```
 
-Replace the placeholder values with your local configuration. Never commit `.env` or expose provider API credentials.
+Replace the placeholder values with your local configuration. Never commit `.env` files or expose provider API credentials.
 
 Start the backend:
 
@@ -179,7 +209,7 @@ Create a PostgreSQL database named:
 paysplit_db
 ```
 
-Once database migrations have been configured, initialize and apply them using Flask-Migrate:
+Once the Flask application and migrations have been configured, initialize and apply migrations:
 
 ```bash
 flask db init
@@ -191,13 +221,13 @@ Run migration initialization only once per project.
 
 ## Integrations
 
-PaySplit is designed to use real provider integrations in test or sandbox environments.
+PaySplit is designed to use provider integrations in test or sandbox environments.
 
 | Integration | Provider | Purpose |
 |---|---|---|
 | Identity Verification | Dojah | NIN/BVN verification and liveness checks |
 | Payments | Paystack | Payment collection and transfer workflows |
-| Authentication | Application authentication / provider integration | Secure user identity and session management |
+| Authentication | Application authentication | Secure user identity and session management |
 | Hosting | Vercel and Render | Application deployment |
 
 Provider accounts and credentials must be configured independently. No real-money transactions are intended for this assessment.
@@ -257,6 +287,4 @@ The priority is a smaller, reliable, and demonstrable product rather than a broa
 
 This repository is being developed as part of the Talent Nation Full Stack Engineer assessment.
 
----
-
-**PaySplit — Your salary. Your rules. Automatically.** 
+**PaySplit — Your salary. Your rules. Automatically.**
