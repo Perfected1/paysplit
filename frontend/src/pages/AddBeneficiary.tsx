@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import type { SavedBeneficiary } from './Beneficiaries';
@@ -12,8 +11,8 @@ export default function AddBeneficiary() {
   const [category, setCategory] = useState('Emergency');
   const [narration, setNarration] = useState('');
   const [accountName, setAccountName] = useState('');
-
   const [accountChecked, setAccountChecked] = useState(false);
+  const [error, setError] = useState('');
 
   function handleAccountNumberChange(value: string) {
     const digits = value.replace(/\D/g, '').slice(0, 10);
@@ -21,52 +20,75 @@ export default function AddBeneficiary() {
     setAccountNumber(digits);
     setAccountChecked(false);
     setAccountName('');
+    setError('');
   }
 
   function handleValidateAccount() {
-    if (bank && accountNumber.length === 10) {
-      // Placeholder for the bank account verification API.
-      // No real account lookup is performed yet.
-      setAccountName('Account details pending verification');
-      setAccountChecked(true);
-    }
-  }
+    setError('');
 
-  function handleSave(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-
-    if (!bank || accountNumber.length !== 10 || !accountChecked) {
+    if (!bank) {
+      setError('Please select a bank.');
       return;
     }
 
-    const beneficiary: SavedBeneficiary = {
+    if (accountNumber.length !== 10) {
+      setError('Please enter a valid 10-digit account number.');
+      return;
+    }
+
+    // Placeholder only. Real bank account verification is not connected.
+    setAccountName('Account details pending verification');
+    setAccountChecked(true);
+  }
+
+  function getBeneficiary(): SavedBeneficiary | null {
+    setError('');
+
+    if (!bank) {
+      setError('Please select a bank.');
+      return null;
+    }
+
+    if (accountNumber.length !== 10) {
+      setError('Please enter a valid 10-digit account number.');
+      return null;
+    }
+
+    if (!accountChecked) {
+      setError('Please validate the account before continuing.');
+      return null;
+    }
+
+    return {
       name: accountName,
       bank,
       accountNumber,
       category,
     };
+  }
+
+  function handleSave() {
+    const beneficiary = getBeneficiary();
+
+    if (!beneficiary) return;
 
     navigate('/beneficiaries', {
       state: { savedBeneficiary: beneficiary },
     });
   }
 
-  function handleCreateRule(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  function handleCreateRule() {
+    const beneficiary = getBeneficiary();
 
-    if (!bank || accountNumber.length !== 10 || !accountChecked) {
-      return;
-    }
+    if (!beneficiary) return;
 
-    const beneficiary: SavedBeneficiary = {
-      name: accountName,
-      bank,
-      accountNumber,
-      category,
-    };
-
-    navigate('/split-rules', {
-      state: { beneficiary, narration },
+    navigate('/split-rules/create', {
+      state: {
+        destinationType: 'beneficiary',
+        selectedDestination: beneficiary.name,
+        beneficiary,
+        narration,
+      },
     });
   }
 
@@ -84,7 +106,7 @@ export default function AddBeneficiary() {
 
         <h1>Add Beneficiary</h1>
 
-        <form>
+        <form onSubmit={(event) => event.preventDefault()} noValidate>
           <div className="beneficiary-form-group">
             <label htmlFor="beneficiary-bank">Bank Name *</label>
             <select
@@ -94,8 +116,8 @@ export default function AddBeneficiary() {
                 setBank(event.target.value);
                 setAccountChecked(false);
                 setAccountName('');
+                setError('');
               }}
-              required
             >
               <option value="">Select bank</option>
               <option value="Access Bank">Access Bank</option>
@@ -126,7 +148,6 @@ export default function AddBeneficiary() {
               }
               placeholder="e.g 1500000000"
               maxLength={10}
-              required
             />
           </div>
 
@@ -174,15 +195,17 @@ export default function AddBeneficiary() {
             />
           </div>
 
+          {error && (
+            <p className="beneficiary-form-error" role="alert">
+              {error}
+            </p>
+          )}
+
           <div className="beneficiary-form-actions">
             <button
               type="button"
               className="beneficiary-save-button"
-              onClick={(event) =>
-                handleSave({
-                  preventDefault: () => event.preventDefault(),
-                } as React.FormEvent<HTMLFormElement>)
-              }
+              onClick={handleSave}
             >
               Save
             </button>
@@ -190,11 +213,7 @@ export default function AddBeneficiary() {
             <button
               type="button"
               className="beneficiary-create-rule-button"
-              onClick={(event) =>
-                handleCreateRule({
-                  preventDefault: () => event.preventDefault(),
-                } as React.FormEvent<HTMLFormElement>)
-              }
+              onClick={handleCreateRule}
             >
               Create Rule
             </button>

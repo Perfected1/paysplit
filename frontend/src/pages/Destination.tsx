@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import BottomNav from '../components/common/BottomNav';
@@ -89,6 +88,19 @@ export default function Destination() {
     navigate('/beneficiary/create');
   };
 
+  const handleViewBeneficiary = (beneficiary: Beneficiary) => {
+    navigate('/beneficiary/details', {
+      state: {
+        beneficiary: {
+          name: beneficiary.name,
+          bank: beneficiary.bank,
+          accountNumber: '',
+          category: 'Other',
+        },
+      },
+    });
+  };
+
   return (
     <div className="destination-page">
       <header className="destination-header">
@@ -96,7 +108,6 @@ export default function Destination() {
       </header>
 
       <main className="destination-content">
-        {/* Destination tabs */}
         <div className="destination-tabs">
           <button
             type="button"
@@ -115,7 +126,6 @@ export default function Destination() {
           </button>
         </div>
 
-        {/* Wallet tab */}
         {activeTab === 'wallet' && (
           <section className="wallet-section">
             <article className="wallet-card">
@@ -150,7 +160,6 @@ export default function Destination() {
               </div>
             </article>
 
-            {/* Create wallet button */}
             <button
               className="create-destination-button"
               type="button"
@@ -160,7 +169,6 @@ export default function Destination() {
               Create Wallet
             </button>
 
-            {/* Recent activity */}
             <div className="destination-section-heading">
               <h2>Recent Activity</h2>
 
@@ -173,13 +181,21 @@ export default function Destination() {
           </section>
         )}
 
-        {/* Beneficiary tab */}
         {activeTab === 'beneficiary' && (
           <section className="beneficiary-section">
             {beneficiaries.map((beneficiary) => (
               <article
                 className="beneficiary-card"
                 key={beneficiary.name}
+                onClick={() => handleViewBeneficiary(beneficiary)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    handleViewBeneficiary(beneficiary);
+                  }
+                }}
               >
                 <div>
                   <h2>{beneficiary.name}</h2>
@@ -194,17 +210,17 @@ export default function Destination() {
             ))}
 
             <button
-  className="create-destination-button add-beneficiary-button"
-  type="button"
-  onClick={() => navigate('/beneficiaries')}
->
-  <i className="bi bi-plus-lg" /> Add Beneficiary
-</button>
+              className="create-destination-button add-beneficiary-button"
+              type="button"
+              onClick={handleAddBeneficiary}
+            >
+              <i className="bi bi-plus-lg" />
+              Add Beneficiary
+            </button>
           </section>
         )}
       </main>
 
-      {/* Shared dashboard navigation */}
       <BottomNav />
     </div>
   );

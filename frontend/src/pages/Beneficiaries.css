@@ -306,3 +306,9 @@
     box-shadow: 0 0 24px rgba(0, 0, 0, 0.06);
   }
 }
+.beneficiary-form-error {
+  margin: 12px 0;
+  color: #dc3545;
+  font-size: 12px;
+  line-height: 1.5;
+}

@@ -21,6 +21,13 @@ import Beneficiaries from './pages/Beneficiaries';
 import AddBeneficiary from './pages/AddBeneficiary';
 import BeneficiaryDetails from './pages/BeneficiaryDetails';
 import TransactionDetails from './pages/TransactionDetails';
+import SplitRules from './pages/SplitRules';
+import CreateSplitRule from './pages/CreateSplitRule';
+import SplitRuleDetails from './pages/SplitRuleDetails';
+import SplitRuleSuccess from './pages/SplitRuleSuccess';
+import ChooseSplitDestination from './pages/ChooseSplitDestination';
+
+
 
 function App() {
   return (
@@ -46,8 +53,15 @@ function App() {
         <Route path="/beneficiary/create" element={<AddBeneficiary />} />
         <Route path="/beneficiary/details" element={<BeneficiaryDetails />} />
         <Route path="/transaction/details" element={<TransactionDetails />} />
-      
-      
+        <Route path="/split-rules" element={<SplitRules />} />
+        <Route path="/split-rules/create" element={<CreateSplitRule />} />
+        <Route path="/split-rules/success" element={<SplitRuleSuccess />} />
+        <Route path="/split-rules/:ruleId" element={<SplitRuleDetails />} />
+        <Route path="/split-rules/choose-wallet" element={<ChooseSplitDestination />} />
+        <Route path="/split-rules/choose-beneficiary" element={<ChooseSplitDestination />} />
+        <Route path="/split-rules/:ruleId/edit" element={<CreateSplitRule />} />
+
+
       </Routes>
     </BrowserRouter>
   );

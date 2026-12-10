@@ -109,7 +109,7 @@ export default function Dashboard() {
       <nav className="dashboard-nav">
         <a className="active" href="/dashboard"><i className="bi bi-house-door-fill" />Home</a>
         <a href="/history"><i className="bi bi-clock-history" />History</a>
-        <a href="/destinations"><i className="bi bi-credit-card-fill" />Destination</a>
+        <a href="/destination"><i className="bi bi-credit-card-fill" />Destination</a>
         <a href="/split-rules"><i className="bi bi-wallet-fill" />Split Rules</a>
       </nav>
     </AuthLayout>
